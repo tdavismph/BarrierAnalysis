@@ -29,14 +29,22 @@ For a general description of the method, see the [Wikipedia article on Barrier A
 | `ba-field-challenge.html` | Barrier Analysis Field Challenge simulation |
 | `faq.html` | Frequently asked questions |
 | `contact.html` | Contact form and training and consulting information |
+| `assets/base.css` | Shared fonts, colors, header, menu and footer, used by every page |
+| `assets/site.css` | Shared page styles (buttons, sections, cards, home page) |
+| `assets/site.js` | Share links and the citation date in the footer |
+| `assets/fonts/` | EB Garamond and Source Sans 3 font files, with their open licenses |
+| `assets/favicon.svg`, `assets/apple-touch-icon.png` | Browser-tab and home-screen icons |
+| `assets/preview.jpg` | Image shown when a link to the site is shared |
 | `BA_Cover.png` | Cover photo from the 2004 Facilitator's Guide (photo: Rodney Rascona / Food for the Hungry) |
 | `sitemap.xml` | Page list for search engines |
 | `google724f89caf089c845.html` | Google Search Console ownership check (do not delete) |
 | `CNAME` | Custom domain setting for GitHub Pages (do not delete) |
 
-Each page is a single HTML file that carries its own styles and scripts. There are no build steps and no separate `css/` or `js/` folders.
+There are no build steps. The look of the site (fonts, colors, header, footer, buttons) is set in `assets/base.css` and `assets/site.css`, so a change there applies to every page. Each page keeps only the styles and scripts for its own content. The Field Challenge has its own design and does not use the shared styles.
 
 ## Outside services the pages load
+
+The fonts are served from this site, not from Google Fonts.
 
 - Google Analytics (visitor statistics), on every page except the tabulation tool
 - Google Translate (the language selector in the header), on every page except the Field Challenge, which has its own English, French and Spanish versions

@@ -108,6 +108,11 @@ section.tight-top { padding-top: 0; }
 .determinant-content p { color: var(--muted); font-size: 16px; }
 .timeline-content h3 { color: var(--blue); }
 
+.intro-figure { float: right; width: 46%; margin: 6px 0 20px 40px; }
+.intro-figure img { width: 100%; height: auto; display: block; }
+.row::after { content: ""; display: block; clear: both; }
+@media (max-width: 700px) { .intro-figure { float: none; width: 100%; margin: 0 0 24px; } }
+
 /* ---------- Training ---------- */
 .resource-image { height: auto; padding: 10px 20px; justify-content: flex-start; background: var(--wash) !important; color: var(--muted); font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--rule); text-align: left; }
 .resource-content h3 { font-size: 23px; }

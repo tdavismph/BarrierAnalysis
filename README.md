@@ -33,6 +33,7 @@ For a general description of the method, see the [Wikipedia article on Barrier A
 | `assets/site.css` | Shared page styles (buttons, sections, cards, home page) |
 | `assets/site.js` | Share links and the citation date in the footer |
 | `assets/fonts/` | EB Garamond and Source Sans 3 font files, with their open licenses |
+| `assets/drawings/` | Drawings from the 2004 Facilitator's Guide |
 | `assets/favicon.svg`, `assets/apple-touch-icon.png` | Browser-tab and home-screen icons |
 | `assets/preview.jpg` | Image shown when a link to the site is shared |
 | `BA_Cover.png` | Cover photo from the 2004 Facilitator's Guide (photo: Rodney Rascona / Food for the Hungry) |

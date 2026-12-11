@@ -112,3 +112,4 @@ footer a:hover, .footer a:hover { color: var(--gold); }
 .share a, .share button { font: inherit; font-weight: 600; font-size: 15px; background: transparent; color: #FFFFFF; border: 1px solid #7E93A8; border-radius: 4px; padding: 9px 14px; cursor: pointer; text-decoration: none; }
 .share a:hover, .share button:hover { border-color: var(--gold); color: var(--gold); }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 6px 32px; justify-content: space-between; margin-top: 32px; padding-top: 16px; border-top: 1px solid #2C435A; color: #AFC0D0; font-size: 14px; text-align: left; }
+.footer-bottom span:last-child { max-width: 56em; }

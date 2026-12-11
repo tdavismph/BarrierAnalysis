@@ -15,120 +15,12 @@
     <meta name="description" content="Frequently asked questions about Barrier Analysis: methodology, sample size, identifying Doers and Non-doers, analysis, applications, and training options.">
     <title>Barrier Analysis FAQ | Frequently Asked Questions</title>
     <style>
-        :root {
-            --primary: #1a73e8;
-            --secondary: #34a853;
-            --accent: #fbbc05;
-            --dark: #202124;
-            --light: #f8f9fa;
-            --gray: #70757a;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
-        }
-        
-        header {
-            background-color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            position: relative;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-        
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-        
-        .nav-links li {
-            margin-left: 30px;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .page-header {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            padding: 80px 0 60px;
-            text-align: center;
-        }
-        
-        .page-header h1 {
-            font-size: 42px;
-            margin-bottom: 20px;
-        }
-        
-        .page-header p {
-            font-size: 18px;
-            color: var(--gray);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        
-        section {
-            padding: 80px 0;
-        }
-        
-        .section-title {
-            margin-bottom: 50px;
-            text-align: center;
-        }
-        
-        .section-title h2 {
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
-        
-        .section-title p {
-            color: var(--gray);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        
+
         .faq-container {
             max-width: 900px;
             margin: 0 auto;
         }
-        
+
         .faq-categories {
             display: flex;
             flex-wrap: wrap;
@@ -136,7 +28,7 @@
             margin-bottom: 40px;
             justify-content: center;
         }
-        
+
         .category-button {
             background-color: white;
             border: 1px solid var(--gray);
@@ -147,21 +39,21 @@
             transition: all 0.3s;
             font-weight: 500;
         }
-        
+
         .category-button:hover {
             background-color: #f1f3f4;
         }
-        
+
         .category-button.active {
             background-color: var(--primary);
             color: white;
             border-color: var(--primary);
         }
-        
+
         .accordion {
             margin-bottom: 30px;
         }
-        
+
         .accordion-item {
             background-color: white;
             border-radius: 8px;
@@ -169,7 +61,7 @@
             margin-bottom: 15px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
-        
+
         .accordion-header {
             padding: 20px;
             cursor: pointer;
@@ -181,60 +73,60 @@
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .accordion-header:hover {
             background-color: #f5f5f5;
         }
-        
+
         .accordion-header::after {
             content: '+';
             font-size: 20px;
             color: var(--primary);
         }
-        
+
         .accordion-header.active::after {
             content: '-';
         }
-        
+
         .accordion-content {
             padding: 0 20px;
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.3s ease-out, padding 0.3s ease;
         }
-        
+
         .accordion-content.active {
             padding: 0 20px 20px;
             max-height: 1000px;
         }
-        
+
         .accordion-content p {
             color: var(--gray);
             margin-bottom: 15px;
         }
-        
+
         .accordion-content p:last-child {
             margin-bottom: 0;
         }
-        
+
         .accordion-content ul {
             color: var(--gray);
             margin-bottom: 15px;
             padding-left: 20px;
         }
-        
+
         .search-container {
             margin-bottom: 40px;
             text-align: center;
         }
-        
+
         .search-box {
             max-width: 500px;
             width: 100%;
             margin: 0 auto;
             position: relative;
         }
-        
+
         .search-input {
             width: 100%;
             padding: 15px 20px;
@@ -244,12 +136,12 @@
             font-size: 16px;
             transition: border-color 0.3s;
         }
-        
+
         .search-input:focus {
             border-color: var(--primary);
             outline: none;
         }
-        
+
         .search-icon {
             position: absolute;
             right: 20px;
@@ -258,203 +150,7 @@
             color: var(--gray);
             font-size: 20px;
         }
-        
-        .cta-section {
-            background-color: var(--primary);
-            color: white;
-            text-align: center;
-            padding: 80px 0;
-        }
-        
-        .cta-section h2 {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-        
-        .cta-section p {
-            max-width: 700px;
-            margin: 0 auto 40px;
-            font-size: 18px;
-            opacity: 0.9;
-        }
-        
-        .btn {
-            display: inline-block;
-            background-color: white;
-            color: var(--primary);
-            padding: 12px 30px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background-color 0.3s;
-        }
-        
-        .btn:hover {
-            background-color: #f1f3f4;
-        }
-        
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 60px 0 20px;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        
-        .footer-column h3 {
-            font-size: 18px;
-            margin-bottom: 20px;
-            color: white;
-        }
-        
-        .footer-column ul {
-            list-style: none;
-        }
-        
-        .footer-column ul li {
-            margin-bottom: 10px;
-        }
-        
-        .footer-column ul li a {
-            color: #b0b0b0;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-column ul li a:hover {
-            color: white;
-        }
-        
-        .footer-bottom {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid #444;
-            color: #b0b0b0;
-        }
-        
-        @media (max-width: 768px) {
-            /* nav handled by hamburger menu */
-            
-            .page-header h1 {
-                font-size: 32px;
-            }
-        }
-
-        /* Hamburger menu */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 28px;
-            height: 20px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0;
-            z-index: 200;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 100%;
-            height: 3px;
-            background-color: var(--dark);
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger.open span:nth-child(1) {
-            transform: translateY(8.5px) rotate(45deg);
-        }
-
-        .hamburger.open span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.open span:nth-child(3) {
-            transform: translateY(-8.5px) rotate(-45deg);
-        }
-
-        @media (max-width: 768px) {
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: white;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-                padding: 16px 0;
-                z-index: 150;
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .nav-links li {
-                margin: 0;
-                border-bottom: 1px solid #f1f3f4;
-            }
-
-            .nav-links li:last-child {
-                border-bottom: none;
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 14px 24px;
-                font-size: 16px;
-            }
-        }
-
-        @media (max-width: 768px) {
-        }
-
-        /* Google Translate dropdown */
-        .translate-wrapper {
-            display: flex;
-            align-items: center;
-            margin-left: 20px;
-        }
-        /* Hide Google Translate top banner and prevent body offset */
-        .goog-te-banner-frame,
-        .goog-te-banner-frame.skiptranslate { display: none !important; }
-        body { top: 0 !important; }
-        /* Target the class Google adds to <html> when translation is active */
-        html.translated-ltr body,
-        html.translated-rtl body { top: 0 !important; margin-top: 0 !important; }
-        /* Keep header always on top */
-        header { position: sticky !important; top: 0 !important; z-index: 100; }
-
-        @media (max-width: 768px) {
-            nav {
-                flex-wrap: wrap;
-                align-items: center;
-            }
-            .hamburger {
-                order: 2;
-                margin-left: auto;
-            }
-            .translate-wrapper {
-                order: 3;
-                margin-left: 0;
-                width: 100%;
-                padding: 10px 0 0;
-                border-top: 1px solid #f1f3f4;
-                justify-content: flex-start;
-            }
-        }
+    
     </style>
     <!-- Google Translate (all languages) -->
     <script type="text/javascript">
@@ -467,6 +163,19 @@
         }
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BarrierAnalysis.org">
+    <meta property="og:title" content="Barrier Analysis FAQ | Frequently Asked Questions">
+    <meta property="og:description" content="Frequently asked questions about Barrier Analysis: methodology, sample size, identifying Doers and Non-doers, analysis, applications, and training options.">
+    <meta property="og:url" content="https://barrieranalysis.org/faq.html">
+    <meta property="og:image" content="https://barrieranalysis.org/assets/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
     <!-- Spacer so Google Translate bar doesn't cover the nav -->
@@ -474,14 +183,14 @@
     <header>
         <div class="container">
             <nav>
-                <a href="index.html" class="logo">BarrierAnalysis.org</a>
+                <a href="index.html" class="logo">Barrier Analysis</a>
                 <ul class="nav-links">
-                    <li><a href="about.html">About</a></li>
+                    <li><a href="about.html">The method</a></li>
                     <li><a href="training.html">Training</a></li>
                     <li><a href="research.html">Research</a></li>
                     <li><a href="tools.html">Tools</a></li>
                     <li><a href="faq.html">FAQ</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html" class="nav-cta">Contact Tom Davis</a></li>
                 </ul>
                 <button class="hamburger" aria-label="Toggle navigation">
                     <span></span>
@@ -777,39 +486,38 @@
     
     <footer>
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>About</h3>
-                    <ul>
-                        <li><a href="about.html">What is Barrier Analysis</a></li>
-                        <li><a href="about.html#history">History</a></li>
-                        <li><a href="about.html#determinants">The 12 Determinants</a></li>
-                        <li><a href="about.html#process">Process</a></li>
-                    </ul>
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-h">How to cite this site</p>
+                    <p>Davis TP Jr. BarrierAnalysis.org. https://barrieranalysis.org. Accessed <span data-today>[date]</span>.</p>
+                    <p>See also the <a href="https://en.wikipedia.org/wiki/Barrier_analysis" target="_blank" rel="noopener">Wikipedia article on Barrier Analysis</a>.</p>
                 </div>
-                
-                <div class="footer-column">
-                    <h3>Resources</h3>
-                    <ul>
-                        <li><a href="training.html">Training Manuals</a></li>
-                        <li><a href="tools.html">Implementation Tools</a></li>
-                        <li><a href="research.html">Research & Evidence</a></li>
+                <div>
+                    <p class="footer-h">Share this page</p>
+                    <div class="share">
+                        <a data-share="whatsapp" href="https://wa.me/?text=https%3A%2F%2Fbarrieranalysis.org%2F" target="_blank" rel="noopener">WhatsApp</a>
+                        <a data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbarrieranalysis.org%2F" target="_blank" rel="noopener">LinkedIn</a>
+                        <a data-share="email" href="mailto:?subject=Barrier%20Analysis&amp;body=https%3A%2F%2Fbarrieranalysis.org%2F">Email</a>
+                        <button type="button" data-share="copy">Copy link</button>
+                    </div>
+                </div>
+                <div>
+                    <p class="footer-h">On this site</p>
+                    <ul class="footer-links">
+                        <li><a href="about.html">The method</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="tabulation.html">Tabulation tool</a></li>
+                        <li><a href="ba-field-challenge.html">Field Challenge</a></li>
                         <li><a href="faq.html">FAQ</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Connect</h3>
-                    <ul>
                         <li><a href="contact.html">Contact</a></li>
-                        <li><a href="contact.html#training">Request Training</a></li>
-                        <li><a href="contact.html#consulting">Consulting Services</a></li>
                     </ul>
                 </div>
             </div>
-            
             <div class="footer-bottom">
-                <p>&copy; 2025 BarrierAnalysis.org. All rights reserved.</p>
+                <span>&copy; 2026 BarrierAnalysis.org</span>
+                <span>Photo: Rodney Rascona / Food for the Hungry</span>
             </div>
         </div>
     </footer>
@@ -853,6 +561,7 @@
         })();
     </script>
     
+        <script>
         // Accordion functionality
         document.querySelectorAll('.accordion-header').forEach(header => {
             header.addEventListener('click', () => {
@@ -923,6 +632,7 @@
             });
         }
     </script>
+    <script src="assets/site.js" defer></script>
 </body>
 </html>
     

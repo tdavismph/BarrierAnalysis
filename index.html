@@ -14,409 +14,6 @@
     <link rel="canonical" href="https://barrieranalysis.org/">
     <meta name="description" content="Barrier Analysis is a rapid, evidence-based assessment tool developed by Tom Davis, MPH, to identify behavioral determinants and design more effective behavior change programs in health, nutrition, WASH, and agriculture.">
     <title>Barrier Analysis | Evidence-based Behavior Change Tool</title>
-    <style>
-        :root {
-            --primary: #1a73e8;
-            --secondary: #34a853;
-            --accent: #fbbc05;
-            --dark: #202124;
-            --light: #f8f9fa;
-            --gray: #70757a;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
-        }
-        
-        header {
-            background-color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            position: relative;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-        
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-        
-        .nav-links li {
-            margin-left: 30px;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .hero {
-            padding: 80px 0;
-            text-align: center;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-        }
-        
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-            color: var(--dark);
-        }
-        
-        .hero p {
-            font-size: 20px;
-            color: var(--gray);
-            max-width: 700px;
-            margin: 0 auto 40px;
-        }
-        
-        .btn {
-            display: inline-block;
-            background-color: var(--primary);
-            color: white;
-            padding: 12px 30px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background-color 0.3s;
-        }
-        
-        .btn:hover {
-            background-color: #0d5bbc;
-        }
-        
-        .btn-secondary {
-            background-color: white;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-            margin-left: 15px;
-        }
-        
-        .btn-secondary:hover {
-            background-color: #f1f3f4;
-        }
-        
-        section {
-            padding: 80px 0;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-        
-        .section-title h2 {
-            font-size: 36px;
-            color: var(--dark);
-            margin-bottom: 15px;
-        }
-        
-        .section-title p {
-            color: var(--gray);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        
-        .feature-card {
-            background-color: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        
-        .feature-icon {
-            height: 160px;
-            background-color: var(--light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 64px;
-            color: var(--primary);
-        }
-        
-        .feature-content {
-            padding: 25px;
-        }
-        
-        .feature-content h3 {
-            font-size: 22px;
-            margin-bottom: 15px;
-            color: var(--dark);
-        }
-        
-        .feature-content p {
-            color: var(--gray);
-            margin-bottom: 20px;
-        }
-        
-        .sectors {
-            background-color: white;
-        }
-        
-        .sector-list {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-        
-        .sector-item {
-            background-color: var(--light);
-            padding: 15px 25px;
-            border-radius: 30px;
-            font-weight: 500;
-            color: var(--dark);
-            transition: background-color 0.3s, color 0.3s;
-        }
-        
-        .sector-item:hover {
-            background-color: var(--primary);
-            color: white;
-        }
-        
-        .cta {
-            background-color: var(--primary);
-            color: white;
-            text-align: center;
-        }
-        
-        .cta h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-        
-        .cta p {
-            max-width: 700px;
-            margin: 0 auto 40px;
-            font-size: 18px;
-            opacity: 0.9;
-        }
-        
-        .cta .btn {
-            background-color: white;
-            color: var(--primary);
-        }
-        
-        .cta .btn:hover {
-            background-color: #f1f3f4;
-        }
-        
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 60px 0 20px;
-        }
-        
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        
-        .footer-column h3 {
-            font-size: 18px;
-            margin-bottom: 20px;
-            color: white;
-        }
-        
-        .footer-column ul {
-            list-style: none;
-        }
-        
-        .footer-column ul li {
-            margin-bottom: 10px;
-        }
-        
-        .footer-column ul li a {
-            color: #b0b0b0;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-column ul li a:hover {
-            color: white;
-        }
-        
-        .footer-bottom {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid #444;
-            color: #b0b0b0;
-        }
-        
-        @media (max-width: 768px) {
-            /* nav handled by hamburger menu */
-            
-            .hero h1 {
-                font-size: 36px;
-            }
-            
-            .hero p {
-                font-size: 18px;
-            }
-            
-            .section-title h2 {
-                font-size: 30px;
-            }
-            
-            .cta h2 {
-                font-size: 30px;
-            }
-        }
-
-        /* Hamburger menu */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 28px;
-            height: 20px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0;
-            z-index: 200;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 100%;
-            height: 3px;
-            background-color: var(--dark);
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
-
-        .hamburger.open span:nth-child(1) {
-            transform: translateY(8.5px) rotate(45deg);
-        }
-
-        .hamburger.open span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.open span:nth-child(3) {
-            transform: translateY(-8.5px) rotate(-45deg);
-        }
-
-        @media (max-width: 768px) {
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: white;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-                padding: 16px 0;
-                z-index: 150;
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .nav-links li {
-                margin: 0;
-                border-bottom: 1px solid #f1f3f4;
-            }
-
-            .nav-links li:last-child {
-                border-bottom: none;
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 14px 24px;
-                font-size: 16px;
-            }
-        }
-
-        @media (max-width: 768px) {
-        }
-
-        /* Google Translate dropdown */
-        .translate-wrapper {
-            display: flex;
-            align-items: center;
-            margin-left: 20px;
-        }
-        /* Hide Google top banner only */
-        .goog-te-banner-frame { display: none !important; }
-        body { top: 0 !important; }
-
-        @media (max-width: 768px) {
-            nav {
-                flex-wrap: wrap;
-                align-items: center;
-            }
-            .hamburger {
-                order: 2;
-                margin-left: auto;
-            }
-            .translate-wrapper {
-                order: 3;
-                margin-left: 0;
-                width: 100%;
-                padding: 10px 0 0;
-                border-top: 1px solid #f1f3f4;
-                justify-content: flex-start;
-            }
-        }
-    </style>
     <!-- Google Translate (all languages) -->
     <script type="text/javascript">
         function googleTranslateElementInit() {
@@ -428,6 +25,19 @@
         }
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BarrierAnalysis.org">
+    <meta property="og:title" content="Barrier Analysis | Evidence-based Behavior Change Tool">
+    <meta property="og:description" content="Barrier Analysis is a rapid, evidence-based assessment tool developed by Tom Davis, MPH, to identify behavioral determinants and design more effective behavior change programs in health, nutrition, WASH, and agriculture.">
+    <meta property="og:url" content="https://barrieranalysis.org/">
+    <meta property="og:image" content="https://barrieranalysis.org/assets/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
     <!-- Spacer so Google Translate bar does not cover the nav -->
@@ -435,14 +45,14 @@
     <header>
         <div class="container">
             <nav>
-                <a href="index.html" class="logo">BarrierAnalysis.org</a>
+                <a href="index.html" class="logo">Barrier Analysis</a>
                 <ul class="nav-links">
-                    <li><a href="about.html">About</a></li>
+                    <li><a href="about.html">The method</a></li>
                     <li><a href="training.html">Training</a></li>
                     <li><a href="research.html">Research</a></li>
                     <li><a href="tools.html">Tools</a></li>
                     <li><a href="faq.html">FAQ</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contact.html" class="nav-cta">Contact Tom Davis</a></li>
                 </ul>
                 <button class="hamburger" aria-label="Toggle navigation">
                     <span></span>
@@ -455,118 +65,169 @@
             </nav>
         </div>
     </header>
-    
-    <section class="hero">
+
+    <main class="home">
+    <section class="home-hero">
         <div class="container">
-            <h1>Barrier Analysis</h1>
-            <p style="margin-bottom: 16px;">An evidence-based tool for improving health, nutrition, and food security outcomes through behavior change</p>
-            <p style="font-size: 18px; margin-bottom: 32px;"><em>New:</em> <a href="ba-field-challenge.html" style="color: var(--primary); font-weight: 600;">Barrier Analysis Field Challenge</a>, a free training simulation in English, French and Spanish</p>
-            <a href="about.html" class="btn">Learn More</a>
-            <a href="training.html" class="btn btn-secondary">Training Resources</a>
+            <div class="home-hero-text">
+                <p class="kicker">A rapid assessment method for behavior change programs, in use since 1990</p>
+                <h1>What distinguishes people who practice a behavior from those who do not?</h1>
+                <p class="lede">A Barrier Analysis answers that question in 10 to 14 days. Interview 45 Doers and 45 Non-Doers, compare their responses across 12 determinants, and build the program around the differences that are statistically significant.</p>
+                <div class="actions">
+                    <a href="contact.html" class="btn btn-gold">Contact Tom about training or a study</a>
+                    <a href="training.html" class="btn btn-light">Read the Practical Guide</a>
+                </div>
+                <p class="new-line"><em>New:</em> <a href="ba-field-challenge.html">Barrier Analysis Field Challenge</a>, a free training simulation in English, French and Spanish</p>
+            </div>
+            <figure>
+                <img src="BA_Cover.png" alt="A girl fills a jug from a community water tap" width="740" height="592">
+                <figcaption>Photo: Rodney Rascona / Food for the Hungry, from the Barrier Analysis Facilitator's Guide (2004)</figcaption>
+            </figure>
         </div>
     </section>
-    
+
+    <section>
+        <div class="container two-col">
+            <div class="col-text">
+                <h2>The method in brief</h2>
+                <p>Barrier Analysis identifies the determinants of a specific behavior in a specific priority group. Interviewers ask Doers and Non-Doers the same open-ended and closed questions about self-efficacy, social norms, positive and negative consequences, access, cues for action, susceptibility, severity, divine will, policy, culture and universal motivators.</p>
+                <p>Responses are coded and tabulated. A response given by significantly more of one group than the other marks a determinant worth addressing. The team then writes a Bridge to Activities for each one and selects messages and activities to match.</p>
+                <p>Tom Davis, MPH, developed the method in the Dominican Republic in 1990. Bonnie Kittle, MPH, and Davis later popularized it, and it has since been used in over 55 countries in public health, nutrition, food security, agriculture, WASH, child survival, maternal health and education.</p>
+                <p><a href="about.html" class="strong-link">Read the full description of the method</a></p>
+            </div>
+
+            <figure class="figure-chart">
+                <div class="chart-head">
+                    <span>Percentage of mothers giving each response</span>
+                    <span class="chart-legend"><span><i class="swatch doer"></i>Doers</span><span><i class="swatch non"></i>Non-Doers</span></span>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label"><span class="resp">Has a handwashing station by the latrine</span><span class="p">p &lt; 0.001</span></div>
+                    <div class="bar-line"><span class="bar doer" style="width:58%"></span>58%</div>
+                    <div class="bar-line"><span class="bar non" style="width:13%"></span>13%</div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label"><span class="resp">Husband disapproves</span><span class="p">p = 0.001</span></div>
+                    <div class="bar-line"><span class="bar doer" style="width:9%"></span>9%</div>
+                    <div class="bar-line"><span class="bar non" style="width:40%"></span>40%</div>
+                </div>
+                <div class="chart-row ns">
+                    <div class="chart-label"><span class="resp">Says the child gets less diarrhea</span><span class="p ns">p = 0.56</span></div>
+                    <div class="bar-line"><span class="bar doer" style="width:87%"></span>87%</div>
+                    <div class="bar-line"><span class="bar non" style="width:82%"></span>82%</div>
+                </div>
+                <figcaption><strong>Figure 1.</strong> Training example from the <a href="ba-field-challenge.html">Field Challenge</a> simulation (handwashing with soap, 45 Doers and 45 Non-Doers; not field data). Both groups already know the health benefit, so it does not distinguish them. The handwashing station and the husband's approval do.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="band">
+        <div class="container two-col">
+            <div class="col-narrow">
+                <h2>The evidence</h2>
+                <p>The research library lists 98 studies, reports, theses and guides that apply Barrier Analysis or its Doer and Non-Doer comparison. It can be searched by topic, country and author.</p>
+                <p><a href="research.html" class="strong-link">Search the research library</a></p>
+                <p><a href="https://docs.google.com/document/d/1egAQ8SONKjebGS306fQa47vKiijQA3ha/edit?usp=sharing&amp;ouid=101822260208793560054&amp;rtpof=true&amp;sd=true" class="strong-link" target="_blank" rel="noopener">Read the literature review</a></p>
+            </div>
+            <div class="col-wide pub-teasers">
+                <div class="pub-teaser">
+                    <h3>Barriers and Enablers to COVID-19 Prevention Behaviours and Vaccine Uptake in Five Districts of Southern Province, Zambia</h3>
+                    <p>Malawo Owen. <em>International Journal of Innovative Science and Research Technology</em>, 2026.</p>
+                </div>
+                <div class="pub-teaser">
+                    <h3>Behavioural determinants of zero-dose and under-immunisation in conflict-affected Northwest and Southwest Cameroon</h3>
+                    <p>Fri DC, Banlack H, Foyeth E, Epie N, Mah G. <em>Health Promotion &amp; Physical Activity</em>, 2026.</p>
+                </div>
+                <div class="pub-teaser">
+                    <h3>Predictors of Retention Among HIV Exposed Infants in the Early Infant Diagnosis Program in Lilongwe Rural, Malawi</h3>
+                    <p>Phensere J, Nyondo-Mipando AL, Kumwenda S, Jumbe V. <em>Sage Open Pediatrics</em>, 2026.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section>
         <div class="container">
-            <div class="section-title">
-                <h2>What is Barrier Analysis?</h2>
-                <p>Developed in 1990, Barrier Analysis is a rapid assessment tool used to identify behavioral determinants so that more effective behavior change strategies can be developed.</p>
-            </div>
-            
-            <div class="features">
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <div class="feature-content">
-                        <h3>Research-Based</h3>
-                        <p>Grounded in behavior change theories including the Health Belief Model and Theory of Planned Behavior.</p>
-                        <a href="about.html" class="btn btn-secondary">Learn More</a>
-                    </div>
+            <h2>Resources, by what you need to do</h2>
+            <div class="purpose-grid">
+                <div class="purpose">
+                    <h3>Learn the method</h3>
+                    <a href="about.html#determinants">The 12 determinants</a>
+                    <a href="training.html">Overview video</a>
+                    <a href="faq.html">Frequently asked questions</a>
                 </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">🔍</div>
-                    <div class="feature-content">
-                        <h3>12 Determinants</h3>
-                        <p>Explores 12 potential behavioral determinants that can block or enable adoption of positive behaviors.</p>
-                        <a href="about.html#determinants" class="btn btn-secondary">View Determinants</a>
-                    </div>
+                <div class="purpose">
+                    <h3>Plan a study</h3>
+                    <a href="training.html">Practical Guide to Conducting Barrier Analysis</a>
+                    <a href="tools.html">Planning tool and checklist</a>
+                    <a href="tools.html">Questionnaire templates</a>
                 </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">📈</div>
-                    <div class="feature-content">
-                        <h3>Proven Impact</h3>
-                        <p>Used in over 50 countries and diverse sectors to effectively promote behavior change.</p>
-                        <a href="research.html" class="btn btn-secondary">See Evidence</a>
-                    </div>
+                <div class="purpose">
+                    <h3>Analyze the data</h3>
+                    <a href="tabulation.html">Online tabulation tool</a>
+                    <a href="tools.html">Tabulation spreadsheet</a>
+                    <a href="tools.html">Reporting template</a>
+                </div>
+                <div class="purpose">
+                    <h3>Teach it</h3>
+                    <a href="ba-field-challenge.html">Field Challenge simulation (English, French, Spanish)</a>
+                    <a href="training.html">Facilitator's Guide</a>
+                    <a href="training.html">Quick Reference Guide</a>
                 </div>
             </div>
         </div>
     </section>
-    
-    <section class="sectors">
+
+    <section class="tight-top">
         <div class="container">
-            <div class="section-title">
-                <h2>Application Sectors</h2>
-                <p>Barrier Analysis has been successfully applied across multiple sectors and contexts</p>
-            </div>
-            
-            <div class="sector-list">
-                <div class="sector-item">Public Health</div>
-                <div class="sector-item">Nutrition</div>
-                <div class="sector-item">Food Security</div>
-                <div class="sector-item">Agriculture</div>
-                <div class="sector-item">WASH</div>
-                <div class="sector-item">Child Survival</div>
-                <div class="sector-item">Maternal Health</div>
-                <div class="sector-item">Education</div>
+            <div class="contact-box">
+                <div class="box-text">
+                    <h2>Training and consulting with Tom Davis</h2>
+                    <p>Tom Davis offers training workshops of three to five days (in person or virtual), technical assistance for a study your team is running, and complete Barrier Analysis studies carried out for your organization.</p>
+                </div>
+                <div class="box-actions">
+                    <a href="mailto:tdavismph@gmail.com" class="btn">Email Tom Davis</a>
+                    <a href="contact.html" class="strong-link">Send a message from the contact page</a>
+                </div>
             </div>
         </div>
     </section>
-    
-    <section class="cta">
-        <div class="container">
-            <h2>Ready to Implement Barrier Analysis?</h2>
-            <p>Access our comprehensive training materials, practical guides, and implementation tools to effectively incorporate Barrier Analysis into your behavior change programming.</p>
-            <a href="training.html" class="btn">Get Started</a>
-        </div>
-    </section>
-    
+    </main>
+
     <footer>
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>About</h3>
-                    <ul>
-                        <li><a href="about.html">What is Barrier Analysis</a></li>
-                        <li><a href="about.html#history">History</a></li>
-                        <li><a href="about.html#determinants">The 12 Determinants</a></li>
-                        <li><a href="about.html#process">Process</a></li>
-                    </ul>
+            <div class="footer-grid">
+                <div>
+                    <p class="footer-h">How to cite this site</p>
+                    <p>Davis TP Jr. BarrierAnalysis.org. https://barrieranalysis.org. Accessed <span data-today>[date]</span>.</p>
+                    <p>See also the <a href="https://en.wikipedia.org/wiki/Barrier_analysis" target="_blank" rel="noopener">Wikipedia article on Barrier Analysis</a>.</p>
                 </div>
-                
-                <div class="footer-column">
-                    <h3>Resources</h3>
-                    <ul>
-                        <li><a href="training.html">Training Manuals</a></li>
-                        <li><a href="tools.html">Implementation Tools</a></li>
-                        <li><a href="research.html">Research & Evidence</a></li>
+                <div>
+                    <p class="footer-h">Share this page</p>
+                    <div class="share">
+                        <a data-share="whatsapp" href="https://wa.me/?text=https%3A%2F%2Fbarrieranalysis.org%2F" target="_blank" rel="noopener">WhatsApp</a>
+                        <a data-share="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fbarrieranalysis.org%2F" target="_blank" rel="noopener">LinkedIn</a>
+                        <a data-share="email" href="mailto:?subject=Barrier%20Analysis&amp;body=https%3A%2F%2Fbarrieranalysis.org%2F">Email</a>
+                        <button type="button" data-share="copy">Copy link</button>
+                    </div>
+                </div>
+                <div>
+                    <p class="footer-h">On this site</p>
+                    <ul class="footer-links">
+                        <li><a href="about.html">The method</a></li>
+                        <li><a href="training.html">Training</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="tabulation.html">Tabulation tool</a></li>
+                        <li><a href="ba-field-challenge.html">Field Challenge</a></li>
                         <li><a href="faq.html">FAQ</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Connect</h3>
-                    <ul>
                         <li><a href="contact.html">Contact</a></li>
-                        <li><a href="contact.html#training">Request Training</a></li>
-                        <li><a href="contact.html#consulting">Consulting Services</a></li>
                     </ul>
                 </div>
             </div>
-            
             <div class="footer-bottom">
-                <p>&copy; 2025 BarrierAnalysis.org. All rights reserved.</p>
+                <span>&copy; 2026 BarrierAnalysis.org</span>
+                <span>Photo: Rodney Rascona / Food for the Hungry</span>
             </div>
         </div>
     </footer>
@@ -589,5 +250,6 @@
             });
         }
     </script>
+    <script src="assets/site.js" defer></script>
 </body>
 </html>

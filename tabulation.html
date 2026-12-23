@@ -78,6 +78,8 @@
         .hidden {display:none;}
 
         /* ---- Priorities and messages ---- */
+        .beta {display:inline-block;background:#fff3cd;color:#92400e;border-radius:10px;padding:1px 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;margin-left:6px;font-family:var(--font-sans,inherit);}
+
         .row > div {max-width:100%;min-width:0;}
 
         .row select {max-width:100%;}
@@ -452,8 +454,9 @@ function googleTranslateElementInit() {
 </div>
 
 <div class="card hidden" id="prioCard">
-<h2>Priorities and messages</h2>
+<h2>Priorities and messages <span class="beta">Beta</span></h2>
 <p class="hint">This step ranks the significant findings, drafts a <b>bridge to activity</b> for each one (a statement of what needs to change, which does not yet name the activity), and says whether messages can be expected to achieve it. It then builds a prompt that you can paste into an AI assistant to draft activities and messages. Nothing is sent anywhere by this page.</p>
+<div class="note"><b>This step is in beta.</b> The ranking and the draft bridges are produced by rules and templates, and they have not yet been tried on many studies. Check each one against your own judgment before you use it, and please <a href="contact.html">tell us</a> what works and what does not.</div>
 
 <div class="prio-fields">
 <div><label>Behavior studied</label><input type="text" id="prioBeh" placeholder="e.g. Mothers of children 0–23 months have their child vaccinated on schedule"></div>

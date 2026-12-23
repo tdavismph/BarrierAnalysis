@@ -1467,7 +1467,6 @@ const DET_KINDS=[
   ['divine','Perceived divine will'],
   ['policy','Policy'],
   ['culture','Culture'],
-  ['motiv','Universal motivators'],
   ['other','Another determinant'],
   ['none','Not a determinant question (leave out)']
 ];
@@ -1508,8 +1507,7 @@ const CLOSED_HINT={
   eff:'Reword as a statement about whether the behavior works, for example “Increase the perception that the behavior prevents …”.',
   divine:'Reword as a statement about divine will, for example “Increase the perception that God approves of the behavior”.',
   policy:'Reword as a statement about rules, for example “Increase the perception that community rules support the behavior”. The rule itself may need to change.',
-  culture:'Reword as a statement about custom, for example “Decrease the perception that the behavior goes against local custom”.',
-  motiv:'Universal motivators are normally used to frame messages (linking the behavior to what people most want in life) and seldom need a bridge of their own.'
+  culture:'Reword as a statement about custom, for example “Decrease the perception that the behavior goes against local custom”.'
 };
 /* answers meaning "nobody", "nothing" or "none" need their own wording */
 const NONE_RE=/^(none|no one|noone|nobody|nothing|ninguno|ninguna|ningun|ningunos|ningunas|nadie|nada|aucun|aucune|personne|rien|ninguem|nenhum|nenhuma|niemand|nichts|keine|keiner)$/;
@@ -1574,6 +1572,7 @@ function prioLoad(){
   let o=null;try{o=JSON.parse(localStorage.getItem(k)||'null');}catch(e){o=null;}
   PRIO_FIELDS.forEach(id=>document.getElementById(id).value=o&&typeof o[id]==='string'?o[id]:'');
   if(o&&o.det&&typeof o.det==='object')prioDet=o.det;
+  for(const q in prioDet)if(prioDet[q]&&!(prioDet[q] in DET_NAME))prioDet[q]='';   /* a determinant that is no longer offered */
   if(o&&o.bridge&&typeof o.bridge==='object')prioBridge=o.bridge;
 }
 PRIO_FIELDS.forEach(id=>document.getElementById(id).addEventListener('input',()=>{prioSave();refreshPrioPrompt();}));

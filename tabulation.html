@@ -77,6 +77,64 @@
 
         .hidden {display:none;}
 
+        /* ---- Priorities and messages ---- */
+        .beta {display:inline-block;background:#fff3cd;color:#92400e;border-radius:10px;padding:1px 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;margin-left:6px;font-family:var(--font-sans,inherit);}
+
+        .row > div {max-width:100%;min-width:0;}
+
+        .row select {max-width:100%;}
+
+        .prio-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 20px;margin:14px 0;}
+
+        .prio-fields input {width:100%;box-sizing:border-box;}
+
+        .prio-dets {width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;}
+
+        .prio-dets td {padding:6px 8px 6px 0;border-bottom:1px solid #eee;vertical-align:middle;}
+
+        .prio-detwrap {max-height:440px;overflow-y:auto;border-top:1px solid #eee;border-bottom:1px solid #eee;}
+
+        .prio-dets td:last-child {white-space:nowrap;width:1%;}
+
+        .prio-dets select {font-size:14px;padding:6px 8px;max-width:100%;}
+
+        .prio {border:1px solid #dde3ec;border-left:5px solid #137333;border-radius:6px;padding:12px 14px;margin:10px 0;background:#fff;}
+
+        .prio.nd {border-left-color:#b91c1c;}
+
+        .prio.noact {border-left-color:#bbb;background:#fafafa;}
+
+        .prio-head {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;}
+
+        .prio-n {display:inline-flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;min-width:26px;height:26px;border-radius:13px;font-weight:700;font-size:13px;padding:0 6px;box-sizing:border-box;}
+
+        .prio-det {font-weight:700;font-size:14px;}
+
+        .prio-type {background:#eef2f7;color:#333;border-radius:10px;padding:1px 10px;font-size:12px;}
+
+        .prio-find {font-size:14px;margin-bottom:8px;overflow-wrap:anywhere;}
+
+        .prio-q {font-size:14px;font-style:italic;margin-bottom:8px;overflow-wrap:anywhere;}
+
+        .prio textarea {width:100%;box-sizing:border-box;font-size:14px;padding:6px 8px;border:1px solid #ccc;border-radius:4px;font-family:inherit;resize:vertical;}
+
+        .prio-note {font-size:13px;color:var(--gray);margin-top:6px;}
+
+        .prio-caution {font-size:13px;color:#92400e;margin-top:4px;}
+
+        @media(max-width:700px) {
+
+        .prio-dets tr {display:block;border-bottom:1px solid #eee;padding:6px 0;}
+
+        .prio-dets td {display:block;padding:2px 0;border-bottom:none;}
+
+        .prio-dets td:last-child {white-space:normal;width:auto;}
+
+        .prio-dets select {width:100%;}
+        }
+
+        #prioPrompt {width:100%;box-sizing:border-box;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;padding:8px;border:1px solid #ccc;border-radius:4px;margin-top:10px;}
+
         .radio-line {margin:6px 0;font-size:15px;}
 
         /* ---- Step 1b: coding open-ended answers ---- */
@@ -270,7 +328,7 @@ function googleTranslateElementInit() {
 <p class="hint">Answers to one question are often spread over several columns: the question itself, then “What else? (#2)”, “What else? (#3)” and so on. The tool has grouped those columns. Tick the questions you want to code, shorten each name if you wish (the name becomes the question label in the results), and say how answers are separated when one cell holds more than one.</p>
 <div id="oeQList"></div>
 <div class="row" style="margin-top:10px">
-<div><label>Add another question: first column</label><select id="oeAddCol" style="max-width:420px"></select></div>
+<div><label>Add another question: first column</label><select id="oeAddCol" style="max-width:min(420px,100%)"></select></div>
 <div><label>plus the next … columns</label><input type="number" id="oeAddN" value="0" min="0" max="30"></div>
 <div><button class="btn small secondary" onclick="addOEQuestion()">Add question</button></div>
 </div>
@@ -395,6 +453,46 @@ function googleTranslateElementInit() {
 <div class="note"><b>How this is calculated:</b> for each response a 2×2 table is built — Doers giving / not giving the response, and Non-Doers giving / not giving. The <b>p-value</b> tests whether Doers and Non-Doers differ (default: N−1 chi-square, switching to Fisher's exact when an expected count falls below 1; other tests, including the ABATT-matching Wald test on the log odds ratio, are selectable above). The <b>Estimated Relative Risk (ERR)</b> is the prevalence-adjusted relative risk of <i>being a Doer</i>: using your estimated prevalence P, it compares P(Doer | gave the response) with P(Doer | did not), which is the appropriate adjustment for BA's fixed Doer / Non-Doer sampling design. ERR &gt; 1 (green) = response associated with Doers (potential enabler); ERR &lt; 1 (red) = associated with Non-Doers (potential barrier). The <b>Interpretation</b> column restates each statistically significant finding in plain language (always as a number greater than 1). The Odds Ratio is shown for reference. Columns used to classify Doers/Non-Doers are excluded automatically.</div>
 </div>
 
+<div class="card hidden" id="prioCard">
+<h2>Priorities and messages <span class="beta">Beta</span></h2>
+<p class="hint">This step ranks the significant findings, drafts a <b>bridge to activity</b> for each one (a statement of what needs to change, which does not yet name the activity), and says whether messages can be expected to achieve it. It then builds a prompt that you can paste into an AI assistant to draft activities and messages. Nothing is sent anywhere by this page.</p>
+<div class="note"><b>This step is in beta.</b> The ranking and the draft bridges are produced by rules and templates, and they have not yet been tried on many studies. Check each one against your own judgment before you use it, and please <a href="contact.html">tell us</a> what works and what does not.</div>
+
+<div class="prio-fields">
+<div><label>Behavior studied</label><input type="text" id="prioBeh" placeholder="e.g. Mothers of children 0–23 months have their child vaccinated on schedule"></div>
+<div><label>The behavior as a short phrase</label><input type="text" id="prioBehPhrase" placeholder="e.g. vaccinating their child"></div>
+<div><label>The problem it prevents</label><input type="text" id="prioProblem" placeholder="e.g. measles"></div>
+<div><label>Priority group</label><input type="text" id="prioGroup" placeholder="e.g. Mothers of children 0–23 months"></div>
+<div><label>Country and setting</label><input type="text" id="prioSetting" placeholder="e.g. Rural communities, Santa Cruz, Bolivia"></div>
+<div><label>Language for the messages</label><input type="text" id="prioLang" placeholder="e.g. Spanish"></div>
+</div>
+
+<p class="hint" style="margin-bottom:0">The short phrase and the problem are inserted into the bridges, for example “Increase the perception that <i>vaccinating their child</i> prevents <i>measles</i>”. Write the phrase so that it fits that sentence.</p>
+
+<h3 style="margin:18px 0 4px">A. Determinant for each question</h3>
+<p class="hint" style="margin-bottom:6px">The tool has guessed the determinant from the wording of each question that has a significant finding. Check each one, because the draft bridges depend on it. Only questions with a determinant chosen appear in part B.</p>
+<div id="prioDets"></div>
+
+<h3 style="margin:22px 0 4px">B. Findings in order of importance</h3>
+<div class="row" style="margin:6px 0 4px"><div><label>Rank by</label><select id="prioSort" onchange="renderPrio()">
+<option value="tier" selected>Differences of 15 points or more first, then strength of association</option>
+<option value="err">Strength of association only (times more likely)</option>
+<option value="diff">Difference between Doers and Non-Doers (percentage points)</option>
+</select></div></div>
+<p class="hint" style="margin-bottom:6px">Work from the top of the list down, as far as your resources allow. A difference of 15 percentage points between Doers and Non-Doers is the rule of thumb for an important finding in manual Barrier Analysis tabulation, and it shows that the finding concerns many people. Strength of association is the “times more likely” figure from the results table. A question with fixed answers (a scale, or yes / maybe / no) has one card and one standard bridge for the whole question. Edit any bridge so that it reads correctly: for open-ended questions the tool can only insert the response as it is worded in your data.</p>
+<div id="prioList"></div>
+
+<h3 style="margin:22px 0 4px">C. Draft activities and messages with an AI assistant</h3>
+<p class="hint" style="margin-bottom:10px">Copy the prompt and paste it into an AI assistant such as Claude, ChatGPT, Gemini or Copilot. The prompt contains the study details and findings shown above (including the wording of responses), and not your data file. Treat what the assistant writes as a draft, and pretest messages with members of the priority group before using them.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<button class="btn" onclick="copyPrioPrompt()">Copy prompt</button>
+<button class="btn secondary" onclick="togglePrioPrompt()" id="prioShowBtn">Show prompt</button>
+<button class="btn secondary" onclick="exportPrioCSV()">Download priorities as CSV</button>
+</div>
+<div id="prioCopyMsg"></div>
+<textarea id="prioPrompt" class="hidden" rows="16" readonly></textarea>
+</div>
+
 </div>
 
 <footer>
@@ -437,6 +535,7 @@ function googleTranslateElementInit() {
 
 <script>
 let headers=[], rows=[], workbook=null, results=[];
+let lastN={d:0,n:0}; /* Doers and Non-Doers in the last analysis */
 /* Step 1b state */
 let origCols=0, displayRows=[], oeQuestions=[], oeCur=null, oeTicked=new Set(), oeShown=[],
     colMeta={}, excludedCols=new Set(), oeDirty=false, oeApplied=false, oeNameTouched=false, oeSeq=0, oeCatSeq=0;
@@ -485,7 +584,7 @@ function loadSheet(name){
   document.getElementById('step1b').classList.remove('hidden');
   document.getElementById('step2').classList.remove('hidden');
   document.getElementById('step4').classList.remove('hidden');
-  document.getElementById('resultsCard').classList.add('hidden');
+  document.getElementById('resultsCard').classList.add('hidden');document.getElementById('prioCard').classList.add('hidden');
   offerRestore();
 }
 
@@ -1269,11 +1368,12 @@ function runAnalysis(){
     errBox.innerHTML=`<b>ERROR:</b> We found ${zero?'':'only '}${found}. With fewer than ${MIN_N} in either group, any significant result would rest on a handful of respondents, so the tool does not produce results. Please check ${steps} or add more interviews with ${who} to your dataset.`+
       (zero?`<br><span style="font-size:14px">A count of 0 usually means a definition does not match the data: check that each condition uses the right field and the value exactly as it appears in your data (for example <b>2</b>, not <b>1</b>), and that within a group every condition can be true at once.</span>`:'');
     errBox.classList.remove('hidden');
-    document.getElementById('resultsCard').classList.add('hidden');
+    document.getElementById('resultsCard').classList.add('hidden');document.getElementById('prioCard').classList.add('hidden');
     errBox.scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
   errBox.classList.add('hidden');
+  lastN={d:doers.length,n:nds.length};
   const warnD=doers.length<WARN_N, warnN=nds.length<WARN_N;
   document.getElementById('resWarn').innerHTML=(warnD||warnN)?
     `<div class="note" style="margin:0 0 14px;border-left-color:#f59e0b;background:#fff7e6">Only ${[warnD?nm(doers.length,'Doer','Doers'):'',warnN?nm(nds.length,'Non-Doer','Non-Doers'):''].filter(Boolean).join(' and ')} ${(warnD&&warnN)||(warnD?doers.length:nds.length)!==1?'were':'was'} found. With fewer than ${WARN_N} in either group, the analysis can miss real differences, and estimates such as the ERR are imprecise, so interpret results with caution. The standard Barrier Analysis sample is 45 Doers and 45 Non-Doers.</div>`:'';
@@ -1299,7 +1399,7 @@ function runAnalysis(){
       if(errObj===null)return;
       const p=computeP(test,A,B,C,D);
       const OR=computeOR(A,B,C,D);
-      results.push({q:meta?meta.q:h,resp:meta?meta.resp:v.toUpperCase(),uncoded:!!(meta&&meta.uncoded),includes:meta&&meta.includes||null,A,B,
+      results.push({q:meta?meta.q:h,resp:meta?meta.resp:v.toUpperCase(),coded:!!meta,C,D,uncoded:!!(meta&&meta.uncoded),includes:meta&&meta.includes||null,A,B,
         pd:100*A/dIn.length,pn:100*B/nIn.length,p,OR,ERR:errObj.err,zero:errObj.zero});
     });
   });
@@ -1340,6 +1440,7 @@ function renderResults(){
     show.some(r=>r.zero && r.p<th)
     ? '<p style="font-size:13px;color:#777;margin-top:10px">† Based on a zero cell (e.g. no Non-Doers gave this response); the association is real but the exact value is unstable — interpret the ranking, not the precise number.</p>'
     : '';
+  renderPrio();
 }
 
 function exportCSV(){
@@ -1354,6 +1455,416 @@ function exportCSV(){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
   a.download='BA_results.csv';
+  a.click();
+}
+
+/* ==== Priorities and messages ====
+   Ranks the significant findings, drafts a bridge to activity for each from a template,
+   and builds a prompt the user can paste into an AI assistant. Nothing is sent by this page. */
+const DET_KINDS=[
+  ['se_easy','Perceived self-efficacy: what makes it easier'],
+  ['se_diff','Perceived self-efficacy: what makes it difficult'],
+  ['pos','Perceived positive consequences (advantages)'],
+  ['neg','Perceived negative consequences (disadvantages)'],
+  ['appr','Perceived social norms: who approves'],
+  ['disap','Perceived social norms: who disapproves'],
+  ['access','Access'],
+  ['cues','Cues for action / reminders'],
+  ['susc','Perceived susceptibility / risk'],
+  ['sev','Perceived severity'],
+  ['eff','Perceived action efficacy'],
+  ['divine','Perceived divine will'],
+  ['policy','Policy'],
+  ['culture','Culture'],
+  ['other','Another determinant'],
+  ['none','Not a determinant question (leave out)']
+];
+const DET_NAME=Object.fromEntries(DET_KINDS);
+/* guesses from the question wording (English, Spanish, French, Portuguese), tested in this order */
+const DET_RULES=[
+  ['divine',/\b(god|gods|dios|dieu|deus|allah|divin)/],
+  ['disap',/\b(disap|desaprueb|desaprob|desaprov|desapprouv|se opon)/],
+  ['appr',/\b(appr|aprueb|aprob|aprov|apoya|apoia|soutien)/],
+  ['neg',/\b(disad|desventaj|desvantag|desavantag|inconvenient|negative consequence|consecuencias? negativas?|consequences? negatives?)/],
+  ['pos',/\b(advantag|adv\b|ventaj|vantag|avantag|benefi|positive consequence|consecuencias? positivas?|consequences? positives?)/],
+  ['cues',/\b(remember|remind|recordar|recuerd|acordar|rappel|souvenir|lembrar)/],
+  ['access',/\b(access|acceso|acces|acesso|(difficult|easy|hard)\b.{0,12}\bto (get|obtain|find|buy|reach)|(dificil|facil)\b.{0,12}\b(conseguir|obtener|obter|encontrar|comprar)|(difficile|facile)\b.{0,8}\b(d obtenir|de trouver|de se procurer|d acheter))/],
+  ['se_easy',/\b(easier|easy|enabl|facil\b|faciles\b|facile\b|faciles\b|facilit[ae])/],
+  ['se_diff',/\b(difficult|difficil|dificil|dificult|barrier|barrera|barreira|obstac|harder)/],
+  ['eff',/\b(prevent|preven|protect|proteg|efficac|eficac|eficaz|evitar|eviter)/],
+  ['susc',/\b(likely|probab|risk|riesgo|risco|risque|suscept)/],
+  ['sev',/\b(serious|sever|grave|gravedad|gravidade|gravite)/],
+  ['policy',/\b(law|laws|rule|rules|polic|ley|leyes|regla|loi|lois|regle|lei|leis|politic|regulat|reglament)/],
+  ['culture',/\b(cultur|taboo|tabu|tabou|tradition|tradic|costumbre|coutume)/]
+];
+function detectDet(text){
+  const t=keyOf(text);
+  for(const [k,re] of DET_RULES)if(re.test(t))return k;
+  return '';
+}
+const YES_VALS=new Set(['1','yes','y','si','oui','sim','true','x']);
+const NO_VALS=new Set(['0','no','n','non','nao','false']);
+const IND_VALS=new Set(['1','x','true']);   /* values that mark "this response was given" in a pre-coded column */
+const ACT={MSG:'Messages',MSGP:'Messages plus a practical activity',SVC:'Mainly a change in services, supplies or rules',
+           REM:'A reminder or cue',NONE:'No action suggested',UNK:'Depends on the determinant'};
+const UNUSUAL='Unusual direction: Doers gave this response more often than Non-Doers, which may reflect their experience of the behavior. It is unlikely to be what stops Non-Doers.';
+/* the two phrases inserted into the bridges: the behavior ("vaccinating their child") and the problem it prevents ("measles") */
+function prioPhrases(){
+  const v=id=>document.getElementById(id).value.trim().replace(/[.\s]+$/,'');
+  return {B:v('prioBehPhrase')||'the behavior',P:v('prioProblem')||'the problem'};
+}
+/* answers meaning "nobody", "nothing" or "none" need their own wording */
+const NONE_RE=/^(none|no one|noone|nobody|nothing|ninguno|ninguna|ningun|ningunos|ningunas|nadie|nada|aucun|aucune|personne|rien|ninguem|nenhum|nenhuma|niemand|nichts|keine|keiner)$/;
+const NONE_T={   /* kind -> direction in which the answer points to something to act on */
+  pos:{N:[B=>`Increase the perception that ${B} has advantages.`,ACT.MSG,'Non-Doers more often named no advantage. See which advantages Doers name.']},
+  neg:{D:[B=>`Decrease the perception that ${B} has disadvantages.`,ACT.MSG,'Doers more often named no disadvantage. See which disadvantages Non-Doers name.']},
+  appr:{N:[B=>`Increase the perception that people who matter to the priority group approve of ${B}.`,ACT.MSG,'Non-Doers more often said that nobody approves. See who Doers say approves.']},
+  disap:{D:[B=>`Decrease the perception that people who matter to the priority group disapprove of ${B}.`,ACT.MSG,'Doers more often said that nobody disapproves. See who Non-Doers say disapproves.']},
+  se_easy:{N:[B=>`Increase the perception that there are ways to make ${B} easier.`,ACT.MSGP,'Non-Doers more often said that nothing makes the behavior easier. See what Doers say makes it easier.']},
+  se_diff:{D:[B=>`Decrease the perception that ${B} is difficult.`,ACT.MSGP,'Doers more often said that nothing makes the behavior difficult. See which difficulties Non-Doers name.']}
+};
+/* draft bridge for one answer to an open-ended question (a category, a coded column or a raw answer).
+   kind = determinant key; dir = 'D' (Doers gave the response more) or 'N' */
+function bridgeFor(kind,dir,R){
+  const r=`“${R}”`, D=dir==='D', {B}=prioPhrases();
+  if(NONE_T[kind]&&NONE_RE.test(keyOf(R))){
+    const t=NONE_T[kind][dir];
+    return t?{text:t[0](B),act:t[1],note:t[2]}
+            :{text:'',act:ACT.NONE,noact:true,note:`${D?'Doers':'Non-Doers'} more often answered ${r} here, which does not point to something a program can act on.`};
+  }
+  switch(kind){
+    case 'se_easy': return D
+      ?{text:`Increase access to ${r}, or the perception that it is available, since Doers say it makes ${B} easier.`,act:ACT.MSGP}
+      :{text:`Increase access to ${r}, which Non-Doers say would make ${B} easier.`,act:ACT.MSGP,note:'Non-Doers named this more often than Doers, which suggests they lack it.'};
+    case 'se_diff': return D
+      ?{text:`Increase the ability of Doers to cope with ${r}, so that they continue.`,act:ACT.MSGP,note:UNUSUAL}
+      :{text:`Reduce ${r} as a difficulty in ${B}, or increase the ability to overcome it.`,act:ACT.MSGP,note:'If the difficulty is real (for example distance, cost or supply), messages alone will not remove it.'};
+    case 'pos': return D
+      ?{text:`Increase the perception that ${B} leads to ${r}.`,act:ACT.MSG}
+      :{text:'',act:ACT.NONE,noact:true,note:`Non-Doers already name ${r} as an advantage more often than Doers do, so promoting it is unlikely to change the behavior.`};
+    case 'neg': return D
+      ?{text:`Increase the ability of Doers to manage ${r}, so that they continue.`,act:ACT.MSGP,note:UNUSUAL}
+      :{text:`Decrease the perception that ${B} leads to ${r}.`,act:ACT.MSG,note:`If ${r} really does occur, reduce it or help people to manage it. A message that denies it will not be believed.`};
+    case 'appr': return D
+      ?{text:`Increase the perception that ${B} is approved of by ${r}.`,act:ACT.MSG,note:`Activities may need to reach ${r} (an influencing group) as well as the priority group.`}
+      :{text:'',act:ACT.NONE,noact:true,note:`Non-Doers already report approval by ${r} more often than Doers do.`};
+    case 'disap': return D
+      ?{text:`Increase the ability of Doers to respond to disapproval by ${r}, so that they continue.`,act:ACT.MSGP,note:UNUSUAL}
+      :{text:`Decrease the perception that ${B} is disapproved of by ${r}.`,act:ACT.MSG,note:`If the disapproval is real, work with ${r} directly as an influencing group.`};
+  }
+  /* an open-ended question under another determinant: no template fits, so the user writes the bridge */
+  return {text:'',act:ACT.UNK,note:'The tool has no template for an open-ended answer under this determinant. Write a bridge that states the perception or condition to change.'};
+}
+
+/* ---- questions with fixed answers (a scale, or yes / maybe / no): one standard bridge per question ---- */
+const CLOSED_T={
+  eff:(B,P)=>`Increase the perception that ${B} prevents ${P}.`,
+  susc:(B,P)=>`Increase the perception that they or their child could get ${P}.`,
+  sev:(B,P)=>`Increase the perception that ${P} is serious.`,
+  access:B=>`Increase the perception that what is needed for ${B} is not difficult to get.`,
+  cues:B=>`Increase the ability to remember ${B}.`,
+  divine:B=>`Increase the perception that God approves of ${B}.`,
+  policy:B=>`Increase the perception that community rules or laws support ${B}.`,
+  culture:B=>`Decrease the perception that ${B} goes against local customs.`,
+  se_easy:B=>`Increase the perception that they are capable of ${B}.`,
+  se_diff:B=>`Increase the perception that they are capable of ${B}.`,
+  appr:B=>`Increase the perception that most people they know approve of ${B}.`,
+  disap:B=>`Increase the perception that most people they know approve of ${B}.`
+};
+const CLOSED_ACT={access:ACT.SVC,policy:ACT.SVC,cues:ACT.REM,se_easy:ACT.MSGP,se_diff:ACT.MSGP,other:ACT.UNK};
+/* words used to read an answer scale (English, Spanish, French, Portuguese), matched after keyOf() */
+const POL_HEDGE=/\b(somewhat|moderately|maybe|possibly|perhaps|sometimes|partly|neutral|little|slightly|don t know|dont know|not sure|unsure|won t say|algo|quiza|quizas|tal vez|a veces|poco|mas o menos|regular|no sabe|no se|peut etre|parfois|peu|assez|plus ou moins|ne sait pas|talvez|as vezes|pouco|mais ou menos|nao sabe|nao sei)\b/;
+const POL_NEG=/\b(not|no|non|never|none|nothing|nobody|disagree\w*|unlikely|impossible|nunca|nada|ningun\w*|nadie|desacuerdo|improbable|pas|jamais|aucun\w*|nao|nenhum\w*|discord\w*|0|false)\b/;
+const POL_POS=/\b(yes|si|oui|sim|very|extremely|strongly|completely|totally|always|definitely|lot|much|agree\w*|likely|muy|mucho|bastante|totalmente|siempre|acuerdo|probable|tres|beaucoup|toujours|accord|tout a fait|muito|sempre|concord\w*|provavel|1|true)\b/;
+const POL_DIFF=/\b(difficult\w*|hard|harder|dificil\w*|difficile\w*|complicad\w*)\b/;
+const POL_EASE=/\b(easy|easier|facil|faciles|facile|faciles|sencill\w*)\b/;
+const POL_LIKELY=/\b(likely|unlikely|probabl\w*|improbabl\w*|provavel|improvavel)\b/;
+/* +1 = the answer supports the standard bridge's perception, -1 = it goes against it, 0 = cannot tell (a middle answer, or unknown words) */
+function answerPolarity(kind,resp,question){
+  const a=keyOf(resp), q=keyOf(question);
+  if(POL_HEDGE.test(a))return 0;
+  const diffA=POL_DIFF.test(a), easeA=POL_EASE.test(a);
+  let base=POL_NEG.test(a)?-1:POL_POS.test(a)?1:(diffA||easeA)?1:0;
+  if(!base)return 0;
+  let flip=1;
+  if(diffA)flip=-1;                                            /* "very difficult" is unfavorable, "not difficult" favorable */
+  else if(easeA)flip=1;
+  else if(POL_DIFF.test(q)&&!POL_EASE.test(q))flip=-1;         /* "Is it difficult to …?" answered yes or no */
+  else if(kind==='culture'||kind==='disap'||kind==='se_diff')flip=-1;   /* "Are there taboos against it?", "Do people disapprove?" */
+  else if(kind==='eff'&&POL_LIKELY.test(a))flip=-1;            /* "If you do it, how likely is the child to get the disease?" */
+  return base*flip;
+}
+/* draft bridge for all the significant answers to one fixed-answer question */
+function groupBridge(kind,members,question){
+  const {B,P}=prioPhrases();
+  const act=CLOSED_ACT[kind]||ACT.MSG;
+  const std=CLOSED_T[kind]?CLOSED_T[kind](B,P):'';
+  if(!std)return {text:'',act,std:'',note:'The tool has no standard bridge for a fixed-answer question under this determinant. Write one that states the perception to change.'};
+  members.forEach(m=>{m.pol=answerPolarity(kind,m.R,question);m.fits=m.pol*(m.dir==='D'?1:-1);});
+  const fits=members.some(m=>m.fits>0), against=members.some(m=>m.fits<0);
+  const list=p=>members.filter(m=>m.pol===p).map(m=>`“${m.R}”`).join(', ');
+  const read=[list(1)?`Read as the favorable answer: ${list(1)}.`:'',list(-1)?`Read as the unfavorable answer: ${list(-1)}.`:''].filter(Boolean).join(' ');
+  if(fits&&!against)return {text:std,act,std,note:read+' The direction is the usual one, with Doers more favorable than Non-Doers, so the standard bridge for this determinant is used.'};
+  if(against&&!fits)return {text:'',act,std,flag:true,note:`Unusual direction: Non-Doers gave the more favorable answers. ${read} The standard bridge may not apply, so check it before you use it.`};
+  if(fits&&against)return {text:'',act,std,flag:true,note:`The significant answers point in different directions. ${read} Check whether the standard bridge applies before you use it.`};
+  return {text:'',act,std,flag:true,note:'The tool could not tell which answers are favorable. Use the standard bridge only if Doers gave the more favorable answers.'};
+}
+
+let prioDet={}, prioBridge={}, prioLoaded=null, prioShown=[], prioTimer=null;
+const PRIO_FIELDS=['prioBeh','prioBehPhrase','prioProblem','prioGroup','prioSetting','prioLang'];
+function prioKey(){return 'ba-prio:'+fpKey().slice(AS_PREFIX.length);}
+function prioSave(){
+  try{
+    const o={det:prioDet,bridge:prioBridge};
+    PRIO_FIELDS.forEach(id=>o[id]=document.getElementById(id).value);
+    localStorage.setItem(prioKey(),JSON.stringify(o));
+  }catch(e){}
+}
+function prioLoad(){
+  /* study details and choices are kept per questionnaire (same column headers), in this browser only */
+  const k=prioKey();if(k===prioLoaded)return;
+  prioLoaded=k;prioDet={};prioBridge={};
+  let o=null;try{o=JSON.parse(localStorage.getItem(k)||'null');}catch(e){o=null;}
+  PRIO_FIELDS.forEach(id=>document.getElementById(id).value=o&&typeof o[id]==='string'?o[id]:'');
+  if(o&&o.det&&typeof o.det==='object')prioDet=o.det;
+  for(const q in prioDet)if(prioDet[q]&&!(prioDet[q] in DET_NAME))prioDet[q]='';   /* a determinant that is no longer offered */
+  if(o&&o.bridge&&typeof o.bridge==='object')prioBridge=o.bridge;
+}
+PRIO_FIELDS.forEach(id=>document.getElementById(id).addEventListener('input',()=>{
+  prioSave();
+  if(id==='prioBehPhrase'||id==='prioProblem'){clearTimeout(prioTimer);prioTimer=setTimeout(renderPrio,500);}   /* the bridges use these two phrases */
+  else refreshPrioPrompt();
+}));
+
+/* wording used to guess the determinant: the question name plus, for a coded question, its original column header */
+function prioDetText(r){
+  if(!r.coded)return r.q;
+  const q=oeQuestions.find(x=>x.name===r.q);
+  return r.q+' '+(q?headers[q.cols[0]]:'');
+}
+const BIG_DIFF=15; /* percentage points: the rule of thumb for an important finding in manual BA tabulation */
+/* "times more likely" used for ranking. When a cell is zero, 0.5 is added to every cell so that the value is finite. */
+function prioStrength(r){
+  let e=r.ERR;
+  if(r.zero||!(e>0)||!isFinite(e)){
+    const o=computeERR(r.A+0.5,r.B+0.5,r.C+0.5,r.D+0.5,(+document.getElementById('prev').value||50)/100);
+    e=o?o.err:1;
+  }
+  return e>=1?e:1/e;
+}
+/* the cards of part B. Each card has one bridge and one or more findings ("members"):
+   one answer to an open-ended question, or all the significant answers to a fixed-answer question. */
+function prioItems(){
+  const th=+document.getElementById('pThresh').value||0.05;
+  const sig=results.filter(r=>r.p<th);
+  /* the distinct values of each question, to tell indicator columns, yes/no pairs and short answer scales apart */
+  const vals={};results.forEach(r=>{(vals[r.q]=vals[r.q]||new Set()).add(keyOf(r.resp));});
+  const isPair=q=>{const v=[...vals[q]];return v.length===2&&v.some(x=>YES_VALS.has(x))&&v.some(x=>NO_VALS.has(x));};
+  const cards=[], groups=new Map();
+  sig.forEach(r=>{
+    const rk=keyOf(r.resp);
+    if(!r.coded&&NO_VALS.has(rk)&&isPair(r.q))return;   /* a 0/1 or yes/no column gives two mirror-image rows: keep the "yes" row only */
+    if(!(r.q in prioDet))prioDet[r.q]=detectDet(prioDetText(r));
+    const kind=prioDet[r.q];
+    if(!kind||kind==='none')return;   /* no determinant chosen yet, or marked as not a determinant question */
+    /* pre-coded column (the column name is the response): value 1 or x, or "yes" under a short name that is not a question */
+    const binary=!r.coded&&(IND_VALS.has(rk)||(YES_VALS.has(rk)&&!r.q.includes('?')&&r.q.trim().split(/\s+/).length<=4));
+    let R=binary?r.q:r.resp, Q=(binary||r.coded)?'':r.q;
+    if(binary){
+      const sl=r.q.lastIndexOf('/'), m=r.q.match(/^([A-Za-z]{3,})\s*[-_:]\s*(.+)$/);
+      if(sl>10&&sl<r.q.length-1){Q=r.q.slice(0,sl).trim();R=r.q.slice(sl+1).trim();}   /* “Question/Option” columns from a select-many question */
+      else if(m&&detectDet(m[1]))R=m[2];                                           /* “APPR-SIBS” becomes “SIBS” */
+    }
+    /* open-ended: a category made in Step 1b, a pre-coded column, or a raw text column with many different answers */
+    const open=r.coded||(binary&&!Q)||(!binary&&vals[r.q].size>6);
+    const o=interpret(r.ERR);
+    const cautions=[];
+    if(r.zero)cautions.push('One group never gave this response, so the size of the difference is imprecise.');
+    if(r.A+r.B<10)cautions.push(`Only ${r.A+r.B} respondents gave this response.`);
+    const m={r,R,Q,dir:r.ERR>=1?'D':'N',cautions,strength:prioStrength(r),
+             shown:isFinite(o.factor)&&o.factor>0?o.factor:Infinity,diff:Math.abs(r.pd-r.pn)};
+    if(open){
+      cards.push({kind,group:false,members:[m],b:bridgeFor(kind,m.dir,R),key:[r.q,r.resp,kind,m.dir].join('\u0001'),
+                  question:r.coded?r.q:''});
+    }else{
+      const gk=kind+'\u0001'+Q;
+      if(!groups.has(gk)){const c={kind,group:true,members:[],key:[Q,'*',kind].join('\u0001'),question:Q};groups.set(gk,c);cards.push(c);}
+      groups.get(gk).members.push(m);
+    }
+  });
+  cards.forEach(c=>{
+    if(c.group){c.members.sort((x,y)=>y.strength-x.strength);c.b=groupBridge(c.kind,c.members,c.question);}
+    c.strength=Math.max(...c.members.map(m=>m.strength));
+    c.diff=Math.max(...c.members.map(m=>m.diff));
+    c.big=c.diff>=BIG_DIFF;
+    c.dir=c.members[0].dir;
+    c.edited=c.key in prioBridge;
+    c.bridge=c.b.noact?'':(c.edited?prioBridge[c.key]:c.b.text);
+  });
+  const mode=document.getElementById('prioSort').value;
+  cards.sort((x,y)=>mode==='diff'?(y.diff-x.diff||y.strength-x.strength)
+    :((mode==='tier'?(y.big-x.big):0)||y.strength-x.strength||y.diff-x.diff));
+  return cards;
+}
+/* the sentence and figures for one finding. short = leave the question out (it is shown once for the whole card) */
+function prioFinding(m,short){
+  const r=m.r,o=interpret(r.ERR);
+  const times=isFinite(m.shown)?`${m.shown.toFixed(1)} times more likely`:'more likely';
+  const what=short?`to answer “${m.R}”`:m.Q?`to answer “${m.R}” to the question “${m.Q}”`:`to say “${m.R}”`;
+  const p=r.p<0.0001?'p < 0.0001':'p = '+r.p.toFixed(4);
+  return {lead:`${o.who} are ${times}`,rest:` than ${o.other} ${what}.`,
+    figs:`${r.pd.toFixed(1)}% of Doers (${r.A}) and ${r.pn.toFixed(1)}% of Non-Doers (${r.B}) gave this response; difference ${m.diff.toFixed(1)} percentage points; ${p}`};
+}
+function renderPrio(){
+  const card=document.getElementById('prioCard');
+  if(!results.length){card.classList.add('hidden');return;}
+  prioLoad();
+  const th=+document.getElementById('pThresh').value||0.05;
+  const sigN=results.filter(r=>r.p<th).length;
+  card.classList.remove('hidden');
+  const items=prioItems();
+  prioShown=items;
+  /* A. determinant per question */
+  const qs=[];const seen=new Set();
+  results.filter(r=>r.p<th).forEach(r=>{if(!seen.has(r.q)){seen.add(r.q);qs.push(r.q);}});
+  qs.sort((a,b)=>(prioDet[a]?0:1)-(prioDet[b]?0:1));   /* questions with a determinant first (the sort is stable) */
+  const nSig={};results.filter(r=>r.p<th).forEach(r=>nSig[r.q]=(nSig[r.q]||0)+1);
+  const unset=qs.filter(q=>!prioDet[q]).length;
+  document.getElementById('prioDets').innerHTML=!qs.length?'':
+    (unset?`<div class="prio-caution" style="margin-bottom:6px">${unset} question${unset===1?' has':'s have'} no determinant chosen (marked in orange). Their findings are left out of the list in part B until you choose one. Leave a question as it is if it does not measure a determinant, for example a date, a place or the respondent’s age.</div>`:'')+
+    `<div class="prio-detwrap"><table class="prio-dets">${qs.map((q,i)=>`<tr><td>${esc(q)} <span class="cnt">(${nSig[q]} significant)</span></td><td><select onchange="setPrioDet(${i},this.value)" ${prioDet[q]?'':'style="border-color:#f59e0b;border-width:2px"'}>
+      <option value="">Choose…</option>${DET_KINDS.map(([k,n])=>`<option value="${k}" ${prioDet[q]===k?'selected':''}>${esc(n)}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`;
+  renderPrio.qs=qs;
+  /* B. ranked findings */
+  const act=items.filter(it=>!it.b.noact), no=items.filter(it=>it.b.noact);
+  const cautionHtml=m=>m.cautions.map(c=>`<div class="prio-caution">Caution: ${esc(c)}</div>`).join('');
+  const cardHtml=(it,n)=>{
+    const i=items.indexOf(it);
+    const finds=it.members.map(m=>{
+      const f=prioFinding(m,it.group);
+      return `<div class="prio-find"><b>${esc(f.lead)}</b>${esc(f.rest)}<br><span class="cnt" style="white-space:normal">${esc(f.figs)}</span>${cautionHtml(m)}</div>`;
+    }).join('');
+    return `<div class="prio ${it.b.noact?'noact':it.dir==='N'?'nd':''}">
+      <div class="prio-head">${n?`<span class="prio-n">${n}</span>`:''}<span class="prio-det">${esc(DET_NAME[it.kind])}</span><span class="prio-type">${esc(it.b.act)}</span></div>
+      ${it.question?`<div class="prio-q">Question: ${esc(it.question)}</div>`:''}
+      ${finds}
+      ${it.b.noact?'':`<label for="prioB${i}">${it.bridge||!it.b.flag?'Draft bridge to activity':'Bridge to activity (none drafted)'}</label><textarea id="prioB${i}" rows="2" oninput="prioEdit(${i},this.value)" ${it.bridge?'':'placeholder="Write the bridge here"'}>${esc(it.bridge)}</textarea>
+      ${it.edited?`<div class="prio-note"><a href="#" onclick="prioReset(${i});return false">Return to the tool’s draft</a></div>`:''}`}
+      ${it.b.note?`<div class="prio-note">${esc(it.b.note)}</div>`:''}
+      ${it.b.flag&&it.b.std&&!it.edited?`<div class="prio-note">Standard bridge: “${esc(it.b.std)}” <a href="#" onclick="prioUseStd(${i});return false">Use it</a></div>`:''}
+    </div>`;
+  };
+  const ph=prioPhrases();
+  let html='';
+  if(!sigN)html='<p class="hint">No finding is significant at the level set in Step 4, so there is nothing to rank.</p>';
+  else if(!items.length)html='<p class="hint">No significant finding belongs to a question with a determinant chosen in part A.</p>';
+  else html=((ph.B==='the behavior'||ph.P==='the problem')?'<div class="prio-caution" style="margin:6px 0">Fill in “The behavior as a short phrase” and “The problem it prevents” at the top of this step, so that the bridges name them.</div>':'')+
+    act.map((it,n)=>{
+      const tier=document.getElementById('prioSort').value==='tier';
+      const head=tier&&(n===0||act[n-1].big!==it.big)&&act.some(x=>x.big)&&act.some(x=>!x.big)
+        ?`<h3 style="margin:16px 0 4px;font-size:15px">${it.big?`Difference of ${BIG_DIFF} percentage points or more`:`Difference of less than ${BIG_DIFF} percentage points`}</h3>`:'';
+      return head+cardHtml(it,n+1);}).join('')+
+    (no.length?`<h3 style="margin:18px 0 4px;font-size:15px">Significant, but no action suggested</h3>`+no.map(it=>cardHtml(it,0)).join(''):'');
+  document.getElementById('prioList').innerHTML=html;
+  /* make each bridge box tall enough to show its whole text */
+  document.querySelectorAll('#prioList textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px';});
+  document.getElementById('prioCopyMsg').innerHTML='';
+  refreshPrioPrompt();
+  prioSave();
+}
+function setPrioDet(i,v){prioDet[renderPrio.qs[i]]=v;prioSave();renderPrio();}
+function prioEdit(i,v){const it=prioShown[i];if(!it)return;it.bridge=v;prioBridge[it.key]=v;prioSave();refreshPrioPrompt();}
+function prioReset(i){const it=prioShown[i];if(!it)return;delete prioBridge[it.key];prioSave();renderPrio();}
+function prioUseStd(i){const it=prioShown[i];if(!it||!it.b.std)return;prioBridge[it.key]=it.b.std;prioSave();renderPrio();}
+
+function buildPrioPrompt(){
+  const val=id=>document.getElementById(id).value.trim();
+  const ask='(not given: please ask me)';
+  const th=+document.getElementById('pThresh').value||0.05;
+  const lang=val('prioLang');
+  const act=prioShown.filter(it=>!it.b.noact), no=prioShown.filter(it=>it.b.noact);
+  const nD=lastN.d, nN=lastN.n;
+  const mode=document.getElementById('prioSort').value;
+  const block=(it,n)=>{
+    const L=[];
+    L.push(`${n?n+'. ':'- '}Determinant: ${it.kind==='other'?'not specified (please work it out from the question)':DET_NAME[it.kind]}`);
+    if(it.question)L.push(`   Question: ${it.question}`);
+    if(it.group){
+      L.push('   Findings (the significant answers to this fixed-answer question):');
+      it.members.forEach(m=>{const f=prioFinding(m,true);L.push(`     - ${f.lead}${f.rest} ${f.figs}.${m.cautions.length?' Caution: '+m.cautions.join(' '):''}`);});
+    }else{
+      const m=it.members[0],f=prioFinding(m);
+      L.push(`   Finding: ${f.lead}${f.rest}`);
+      L.push(`   Figures: ${f.figs}.`);
+      if(m.r.includes&&m.r.includes.length)L.push(`   Answers grouped under this response: ${m.r.includes.map(x=>x.t).join('; ')}`);
+      m.cautions.forEach(c=>L.push(`   Caution: ${c}`));
+    }
+    if(!it.b.noact){L.push(`   Draft bridge to activity: ${it.bridge.trim()||'(none drafted: please propose one)'}`);L.push(`   Likely type of activity: ${it.b.act}`);}
+    if(it.b.note)L.push(`   Note: ${it.b.note}`);
+    return L.join('\n');
+  };
+  const P=[];
+  P.push('I need your help turning the results of a Barrier Analysis into behavior change activities and messages.');
+  P.push('BACKGROUND ON THE METHOD\nBarrier Analysis is a rapid formative research method used in health and development programs. People who do a behavior (Doers) and people who do not (Non-Doers), usually about 45 of each, answer the same questions about what influences the behavior. Each question explores one determinant, such as perceived self-efficacy, perceived social norms or perceived positive consequences. A response that one group gives significantly more often than the other points to something that distinguishes Doers from Non-Doers. "Times more likely" below is the Estimated Relative Risk, which is adjusted for how common the behavior is.');
+  P.push('In the Designing for Behavior Change framework, each significant finding is first written as a bridge to activity: one sentence stating what needs to change for the priority group. It begins with a directional verb (Increase, Decrease, Improve, Reduce or Reinforce), usually refers to a perception or an ability, contains no percentages, and does not name an activity. Example: "Increase the perception that husbands approve of giving only breast milk for the first six months." Activities and messages are then designed to achieve each bridge.');
+  P.push(`THE STUDY\nBehavior: ${val('prioBeh')||ask}`+
+    (val('prioBehPhrase')?`\nThe behavior as a short phrase: ${val('prioBehPhrase')}`:'')+
+    (val('prioProblem')?`\nThe problem the behavior prevents: ${val('prioProblem')}`:'')+
+    `\nPriority group: ${val('prioGroup')||ask}\nCountry and setting: ${val('prioSetting')||ask}\nLanguage for the messages: ${lang||ask}\nSample: ${nD} Doers and ${nN} Non-Doers. The findings below are significant at p < ${th}.`+
+    ((nD<30||nN<30)?'\nCaution: with fewer than 30 in either group, the estimates are imprecise and real differences can be missed.':''));
+  P.push(`FINDINGS, MOST IMPORTANT FIRST\nRanked by ${mode==='diff'?'the difference between Doers and Non-Doers in percentage points':(mode==='tier'?`findings with a difference of ${BIG_DIFF} percentage points or more first, then by `:'')+'strength of association (how many times more likely one group was to give the response)'}. The ranking uses statistics only and takes no account of the setting.\n\n`+
+    (act.length?act.map((it,n)=>block(it,n+1)).join('\n\n'):'(none)'));
+  if(no.length)P.push('SIGNIFICANT FINDINGS FOR WHICH NO ACTION IS SUGGESTED\n'+no.map(it=>block(it,0)).join('\n\n'));
+  P.push(`WHAT I WOULD LIKE YOU TO DO
+1. Bridges to activities. The draft bridges came from templates. For open-ended questions each response was inserted as it was worded in the data, so some read awkwardly. For questions with fixed answers there is one standard bridge for the whole question. Rewrite each bridge as a clear, specific sentence in the form described above, without changing its meaning, and propose one where none was drafted. If a response label is too short or ambiguous to interpret, say so and ask me instead of guessing.
+2. Priorities. Tell me which bridges to address first and why. Start from the ranking, then weigh: how much more likely one group was to give the response; the difference in percentage points, which shows how many people the finding concerns; any caution about small numbers; and how feasible the change is for a program. Point out findings that one activity could address together.
+3. Type of activity. For each priority bridge, say whether messages can achieve it. Where the obstacle is practical (for example distance, cost, supplies, skills or rules), a message will not remove it, so describe the kind of activity needed and do not write a message for it.
+4. Messages. For each bridge that messages can address, write two or three alternative messages in ${lang||'the language I give you'}. Each message should address the specific perception in the bridge, be short enough to say aloud in one breath (about 25 words or fewer), and use plain, concrete words that work for people who do not read. It should say what to do or what is true, without blaming or frightening people. For each bridge, also say who should hear the messages (the priority group, or an influencing group such as husbands or mothers-in-law) and who would be a credible person to deliver them.
+5. Facts. Do not invent statistics, health claims or details about the setting. Where a message depends on a fact that I should check against national guidelines, mark it [CHECK].
+6. Format. Give me a table organised by determinant, with these columns: determinant, bridge to activity, type of activity, audience, messages. After the table, list the three to five bridges you would start with, giving one sentence of reasoning for each.
+
+If anything essential is missing, such as the behavior or the setting, ask me before you start. The messages will be pretested with members of the priority group before they are used, so finish by telling me what to look for when pretesting each one.`);
+  return P.join('\n\n');
+}
+function refreshPrioPrompt(){document.getElementById('prioPrompt').value=buildPrioPrompt();}
+function togglePrioPrompt(){
+  const box=document.getElementById('prioPrompt');
+  const hid=box.classList.toggle('hidden');
+  document.getElementById('prioShowBtn').textContent=hid?'Show prompt':'Hide prompt';
+  if(!hid)refreshPrioPrompt();
+}
+function copyPrioPrompt(){
+  const t=buildPrioPrompt(), box=document.getElementById('prioPrompt'), msg=document.getElementById('prioCopyMsg');
+  box.value=t;
+  const missing=['prioBeh','prioGroup','prioSetting'].some(id=>!document.getElementById(id).value.trim());
+  const done=ok=>{
+    msg.innerHTML=ok
+      ?`<div class="okmsg">Prompt copied. Paste it into your AI assistant.${missing?' Some study details above are blank, so the assistant will ask you for them.':''}</div>`
+      :`<div class="note">Your browser did not allow copying. The prompt is shown below: select all of it and copy it yourself.</div>`;
+  };
+  const manual=()=>{
+    if(box.classList.contains('hidden'))togglePrioPrompt();
+    box.focus();box.select();
+    let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    done(ok);
+  };
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>done(true),manual);
+  else manual();
+}
+function exportPrioCSV(){
+  const cq=s=>String(s==null?'':s).replace(/"/g,'""');
+  let csv='Rank,Determinant,Question (Field),Response,Finding,% Doers,% Non-Doers,Difference,p-value,Estimated Relative Risk,Bridge to activity,Likely type of activity,Notes\n';
+  let n=0;
+  prioShown.forEach(it=>{
+    const rank=it.b.noact?'':++n;
+    it.members.forEach(m=>{
+      const f=prioFinding(m), r=m.r;
+      csv+=`${rank},"${cq(DET_NAME[it.kind]||'')}","${cq(r.q)}","${cq(r.resp)}","${cq(f.lead+f.rest)}",${r.pd.toFixed(1)},${r.pn.toFixed(1)},${(r.pd-r.pn).toFixed(1)},${r.p.toFixed(4)},${r.ERR.toFixed(3)},"${cq(it.bridge)}","${cq(it.b.act)}","${cq([it.b.note||''].concat(m.cautions).filter(Boolean).join(' '))}"\n`;
+    });
+  });
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+  a.download='BA_priorities.csv';
   a.click();
 }
 </script>

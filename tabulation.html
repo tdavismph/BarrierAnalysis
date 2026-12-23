@@ -1489,13 +1489,19 @@ const DET_RULES=[
   ['pos',/\b(advantag|adv\b|ventaj|vantag|avantag|benefi|positive consequence|consecuencias? positivas?|consequences? positives?)/],
   ['cues',/\b(remember|remind|recordar|recuerd|acordar|rappel|souvenir|lembrar)/],
   ['access',/\b(access|acceso|acces|acesso|(difficult|easy|hard)\b.{0,12}\bto (get|obtain|find|buy|reach)|(dificil|facil)\b.{0,12}\b(conseguir|obtener|obter|encontrar|comprar)|(difficile|facile)\b.{0,8}\b(d obtenir|de trouver|de se procurer|d acheter))/],
+  /* culture and policy come before the "likely" rules: the standard policy question says "make it more likely",
+     and the standard culture question says "cultural rules or taboos" */
+  ['culture',/\b(cultur|taboo|tabu|tabou|tradition|tradic|costumbre|coutume)/],
+  ['policy',/\b(law|laws|rule|rules|polic|ley|leyes|regla|loi|lois|regle|lei|leis|politic|regulat|reglament)/],
+  /* "How likely is … if you do the behavior?" asks about action efficacy; without the "if you", about susceptibility */
+  ['eff',/\b(likely|probab\w*|provavel)\b.*\b(if you|if your|if he|if she|if they|si usted|si su|si tu|si vous|si votre|se voce|se o seu|se a sua)\b|\b(if you|if your|si usted|si su|si tu|si vous|si votre|se voce)\b.*\b(likely|probab\w*|provavel)\b/],
   ['se_easy',/\b(easier|easy|enabl|facil\b|faciles\b|facile\b|faciles\b|facilit[ae])/],
   ['se_diff',/\b(difficult|difficil|dificil|dificult|barrier|barrera|barreira|obstac|harder)/],
   ['eff',/\b(prevent|preven|protect|proteg|efficac|eficac|eficaz|evitar|eviter)/],
   ['susc',/\b(likely|probab|risk|riesgo|risco|risque|suscept)/],
   ['sev',/\b(serious|sever|grave|gravedad|gravidade|gravite)/],
-  ['policy',/\b(law|laws|rule|rules|polic|ley|leyes|regla|loi|lois|regle|lei|leis|politic|regulat|reglament)/],
-  ['culture',/\b(cultur|taboo|tabu|tabou|tradition|tradic|costumbre|coutume)/]
+  /* the fixed-answer self-efficacy question: "With your present knowledge, resources and skills, do you think that you could …?" */
+  ['se_easy',/\b(knowledge|skills|you could|could you|capable|conocimientos|habilidades|podria|connaissances|competences|pourriez|conhecimentos|poderia)\b/]
 ];
 function detectDet(text){
   const t=keyOf(text);
